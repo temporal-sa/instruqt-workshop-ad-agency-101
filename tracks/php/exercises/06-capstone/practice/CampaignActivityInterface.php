@@ -9,7 +9,7 @@ use Temporal\Activity\ActivityMethod;
 
 // These are the same four operations from exercise 1.
 //
-// TODO: Part B — mark this interface as an Activity contract so a Worker can
+// TODO: mark this interface as an Activity contract so a Worker can
 // register its implementation. Use the prefix "Campaign." so the Activity
 // Types become Campaign.validateCreative, Campaign.reserveBudget, ...
 interface CampaignActivityInterface

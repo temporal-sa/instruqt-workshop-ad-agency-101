@@ -12,7 +12,7 @@ export async function publishPost(channel: string): Promise<string> {
     signal: AbortSignal.timeout(5_000),
   });
 
-  // TODO: Part D — 4xx is a permanent business failure. Detect it and:
+  // TODO: 4xx is a permanent business failure. Detect it and:
   //
   // throw ApplicationFailure.nonRetryable(
   //   'human-readable message',

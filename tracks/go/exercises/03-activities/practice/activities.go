@@ -53,6 +53,6 @@ func (a *HashtagActivities) FetchHashtags(ctx context.Context, channel string) (
 	if err := getJSON(ctx, "/trending/"+channel, &body); err != nil {
 		return nil, err
 	}
-	// TODO: Part B — return body.Hashtags instead of an empty list.
+	// TODO: return body.Hashtags instead of an empty list.
 	return []string{}, nil
 }

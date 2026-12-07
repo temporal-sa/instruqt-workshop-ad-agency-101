@@ -1,4 +1,4 @@
-#![allow(unused_imports)] // Duration and select are used once you finish Part C.
+#![allow(unused_imports)] // Duration and select are used once you finish the TODOs.
 
 use std::time::Duration;
 
@@ -30,7 +30,7 @@ impl CampaignApprovalWorkflow {
         input: MultiArgs2<String, u64>,
     ) -> WorkflowResult<ApprovalReport> {
         let MultiArgs2(campaign, approval_deadline_seconds) = input;
-        // TODO: Part C — wait durably until the Signal sets approved_by, or
+        // TODO: wait durably until the Signal sets approved_by, or
         // until a timer for the deadline fires, whichever comes first:
         //
         // let received = select! {
@@ -62,7 +62,7 @@ impl CampaignApprovalWorkflow {
     // Signal name: "approve"
     #[signal]
     pub fn approve(&mut self, _ctx: &mut SyncWorkflowContext<Self>, approver: String) {
-        // TODO: Part B — record who approved so the wait in run() can see it.
+        // TODO: record who approved so the wait in run() can see it.
         let _ = approver;
     }
 }

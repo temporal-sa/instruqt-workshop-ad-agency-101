@@ -15,7 +15,7 @@ def generate_tagline(brand: str) -> str:
     return resp.json()["tagline"]
 
 
-# TODO: Part B — write the fetch_hashtags activity.
+# TODO: write the fetch_hashtags activity.
 # It takes a channel name (str) and returns the list of trending hashtags (list[str]).
 # AdNet endpoint:  GET http://localhost:9999/trending/<channel>
 # The response body looks like: {"channel": "catstagram", "hashtags": ["#...", "#..."]}

@@ -27,7 +27,7 @@ public class CampaignActivitiesImpl implements CampaignActivities {
     int attempt = Activity.getExecutionContext().getInfo().getAttempt();
     System.out.printf("Publishing to %s (attempt %d)%n", channel, attempt);
     AdNetClient.Response response = AdNetClient.post("/publish/" + channel, campaign);
-    // TODO: Part D — convert 4xx to
+    // TODO: convert 4xx to
     // ApplicationFailure.newNonRetryableFailure(..., "ChannelPolicyError").
     return successful(response, "placement_id");
   }

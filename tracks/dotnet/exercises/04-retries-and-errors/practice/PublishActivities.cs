@@ -22,7 +22,7 @@ public class PublishActivities
             $"/publish/{channel}", new { campaign = "summer-splash" });
         var text = await response.Content.ReadAsStringAsync();
 
-        // TODO: Part D — 4xx is a permanent business failure. Detect it and:
+        // TODO: 4xx is a permanent business failure. Detect it and:
         //
         // throw new ApplicationFailureException(
         //     "human-readable message",

@@ -11,7 +11,7 @@ class SocialPostWorkflow < Temporalio::Workflow::Definition
       GenerateTagline, BRAND,
       start_to_close_timeout: 10
     )
-    # TODO: Part C — schedule the FetchHashtags Activity the same way:
+    # TODO: schedule the FetchHashtags Activity the same way:
     # hashtags = Temporalio::Workflow.execute_activity(
     #   FetchHashtags, channel,
     #   start_to_close_timeout: 10

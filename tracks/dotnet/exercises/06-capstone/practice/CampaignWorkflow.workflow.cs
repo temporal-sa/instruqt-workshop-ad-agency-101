@@ -22,11 +22,11 @@ public class CampaignWorkflow
         // }
         // return GenerateLaunchReport(campaign, creativeId, reservationId, placements);
         //
-        // TODO: Part C — rebuild the sequence above with
+        // TODO: rebuild the sequence above with
         // Workflow.ExecuteActivityAsync((CampaignActivities a) => a.SomethingAsync(...), options).
         // Give every Activity a 10-second StartToCloseTimeout. Give the
         // publishing call a RetryPolicy whose NonRetryableErrorTypes includes
         // "ChannelPolicyError".
-        throw new NotImplementedException("TODO: Part C");
+        throw new NotImplementedException("TODO: implement CampaignWorkflow");
     }
 }

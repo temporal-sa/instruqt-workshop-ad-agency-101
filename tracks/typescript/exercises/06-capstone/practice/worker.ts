@@ -5,7 +5,7 @@ async function main(): Promise<void> {
   const worker = await Worker.create({
     workflowsPath: require.resolve('./workflows'),
     taskQueue: 'campaign-tasks',
-    activities: {}, // TODO: Part E — replace {} with activities
+    activities: {}, // TODO: replace {} with activities
   });
   void activities;
   console.log("Worker started on task queue 'campaign-tasks'. Ctrl-C to stop.");

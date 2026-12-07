@@ -15,7 +15,7 @@ class PublishPost < Temporalio::Activity::Definition
                 'content-type' => 'application/json')
     end
 
-    # TODO: Part D — 4xx is a permanent business failure. Detect it and:
+    # TODO: 4xx is a permanent business failure. Detect it and:
     #
     # raise Temporalio::Error::ApplicationError.new(
     #   'human-readable message',

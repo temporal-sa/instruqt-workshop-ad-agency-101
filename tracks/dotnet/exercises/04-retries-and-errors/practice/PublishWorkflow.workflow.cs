@@ -13,7 +13,7 @@ public class PublishWorkflow
             new ActivityOptions
             {
                 StartToCloseTimeout = TimeSpan.FromSeconds(10),
-                // TODO: Part C — add a custom retry policy:
+                // TODO: add a custom retry policy:
                 // RetryPolicy = new()
                 // {
                 //     InitialInterval = TimeSpan.FromSeconds(1),

@@ -6,7 +6,7 @@ var client = await TemporalClient.ConnectAsync(new("localhost:7233"));
 
 using var worker = new TemporalWorker(
     client,
-    new TemporalWorkerOptions(taskQueue: "TODO") // TODO: Part C — the starter command targets "tagline-tasks"
+    new TemporalWorkerOptions(taskQueue: "TODO") // TODO: the starter command targets "tagline-tasks"
         .AddWorkflow<TaglineWorkflow>());
 
 using var shutdown = new CancellationTokenSource();

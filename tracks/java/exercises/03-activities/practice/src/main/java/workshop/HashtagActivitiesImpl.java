@@ -25,7 +25,7 @@ public class HashtagActivitiesImpl implements HashtagActivities {
       HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
       if (response.statusCode() != 200) throw new IllegalStateException(response.body());
       Map<String, Object> body = JSON.readValue(response.body(), new TypeReference<>() {});
-      // TODO: Part B — read body.get("hashtags"), cast it to List<String>,
+      // TODO: read body.get("hashtags"), cast it to List<String>,
       // and return it. The solution shows the local @SuppressWarnings needed
       // for Jackson's generic Map value.
       return List.of();

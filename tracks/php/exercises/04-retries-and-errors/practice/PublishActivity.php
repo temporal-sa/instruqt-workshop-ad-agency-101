@@ -17,7 +17,7 @@ final class PublishActivity implements PublishActivityInterface
         fwrite(STDERR, sprintf("Publishing to %s (attempt %d)\n", $channel, Activity::getInfo()->attempt));
         [$status, $body] = $this->post("/publish/{$channel}", ['campaign' => 'summer-splash']);
 
-        // TODO: Part D — 4xx is a permanent business failure. Detect it
+        // TODO: 4xx is a permanent business failure. Detect it
         // ($status >= 400 && $status < 500) and throw:
         //
         // throw new ApplicationFailure(

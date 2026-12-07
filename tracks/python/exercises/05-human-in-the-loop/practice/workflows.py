@@ -11,7 +11,7 @@ class CampaignApprovalWorkflow:
 
     @workflow.signal
     def approve(self, approver: str) -> None:
-        # TODO: Part B — record who approved. Signal handlers are how the
+        # TODO: record who approved. Signal handlers are how the
         # outside world updates a *running* workflow's state: store the
         # approver's name on self so the waiting code below can see it.
         pass
@@ -24,7 +24,7 @@ class CampaignApprovalWorkflow:
             approval_deadline_seconds,
         )
         try:
-            # TODO: Part C — wait (durably!) for the approval, with a deadline:
+            # TODO: wait (durably!) for the approval, with a deadline:
             # await workflow.wait_condition(
             #     lambda: <approval has arrived>,
             #     timeout=timedelta(seconds=approval_deadline_seconds),
@@ -32,7 +32,7 @@ class CampaignApprovalWorkflow:
             # wait_condition parks the workflow until the lambda turns true —
             # however long that takes. The timeout is a DURABLE TIMER on the
             # server: it raises asyncio.TimeoutError here when it fires.
-            raise NotImplementedError("Part C")
+            raise NotImplementedError("TODO: wait for approval")
         except asyncio.TimeoutError:
             # Nobody approved in time -> the expiry branch.
             workflow.logger.info("Approval window expired for %s", campaign)

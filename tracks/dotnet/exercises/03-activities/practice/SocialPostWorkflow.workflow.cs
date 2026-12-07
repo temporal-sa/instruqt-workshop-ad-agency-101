@@ -18,7 +18,7 @@ public class SocialPostWorkflow
         var tagline = await Workflow.ExecuteActivityAsync(
             (SocialActivities a) => a.GenerateTaglineAsync(Brand), activityOptions);
 
-        // TODO: Part C — replace the empty list with the Activity call:
+        // TODO: replace the empty list with the Activity call:
         // var hashtags = await Workflow.ExecuteActivityAsync(
         //     (SocialActivities a) => a.FetchHashtagsAsync(channel), activityOptions);
         // The lambda names the Activity to schedule; the Workflow never calls

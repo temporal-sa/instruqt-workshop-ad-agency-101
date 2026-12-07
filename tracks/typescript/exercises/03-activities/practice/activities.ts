@@ -18,6 +18,6 @@ export async function generateTagline(brand: string): Promise<string> {
   return body.tagline as string;
 }
 
-// TODO: Part B — export an async fetchHashtags Activity.
+// TODO: export an async fetchHashtags Activity.
 // It takes a channel name and returns Promise<string[]>.
 // AdNet endpoint: GET http://localhost:9999/trending/<channel>

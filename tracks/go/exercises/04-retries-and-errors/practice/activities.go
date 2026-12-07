@@ -38,7 +38,7 @@ func (a *PublishActivities) PublishPost(ctx context.Context, channel string) (st
 		return "", err
 	}
 
-	// TODO: Part D — 4xx is a permanent business failure. Detect it
+	// TODO: 4xx is a permanent business failure. Detect it
 	// (resp.StatusCode >= 400 && resp.StatusCode < 500) and return:
 	//
 	//   return "", temporal.NewNonRetryableApplicationError(

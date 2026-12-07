@@ -28,7 +28,7 @@ impl PublishActivities {
             .await?;
         let status = response.status();
 
-        // TODO: Part D — 4xx is a permanent business failure. Detect it with
+        // TODO: 4xx is a permanent business failure. Detect it with
         // status.is_client_error() and return a non-retryable failure:
         //
         // return Err(ActivityError::application(

@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-#[allow(unused_imports)] // Used once you add the retry policy in Part C.
+#[allow(unused_imports)] // Used once you add the retry policy in the TODO below.
 use temporalio_common::RetryPolicy;
 use temporalio_macros::{workflow, workflow_methods};
 use temporalio_sdk::{ActivityOptions, WorkflowContext, WorkflowResult};
@@ -16,7 +16,7 @@ impl PublishWorkflow {
     #[run]
     pub async fn run(ctx: &mut WorkflowContext<Self>, channel: String) -> WorkflowResult<String> {
         let options = ActivityOptions::with_start_to_close_timeout(Duration::from_secs(10))
-            // TODO: Part C — add a custom retry policy:
+            // TODO: add a custom retry policy:
             // .retry_policy(
             //     RetryPolicy::builder()
             //         .initial_interval(Duration::from_secs(1))

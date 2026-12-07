@@ -3,7 +3,7 @@ use std::time::Duration;
 use temporalio_macros::{workflow, workflow_methods};
 use temporalio_sdk::{ActivityOptions, WorkflowContext, WorkflowResult};
 
-#[allow(unused_imports)] // HashtagActivities is used once Part C is done.
+#[allow(unused_imports)] // HashtagActivities stays unused until you finish the TODO.
 use crate::activities::{HashtagActivities, TaglineActivities};
 
 const BRAND: &str = "CatNip Cola";
@@ -27,7 +27,7 @@ impl SocialPostWorkflow {
                 activity_options(),
             )
             .await?;
-        // TODO: Part C — replace the empty list with an Activity call:
+        // TODO: replace the empty list with an Activity call:
         //
         // let hashtags = ctx
         //     .execute_activity(HashtagActivities::fetch_hashtags, channel, activity_options())

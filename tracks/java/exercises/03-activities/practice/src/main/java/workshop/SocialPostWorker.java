@@ -16,7 +16,7 @@ public final class SocialPostWorker {
     worker.registerWorkflowImplementationTypes(SocialPostWorkflowImpl.class);
     worker.registerActivitiesImplementations(
         new TaglineActivitiesImpl()
-        // TODO: Part D — add new HashtagActivitiesImpl()
+        // TODO: add new HashtagActivitiesImpl()
     );
     factory.start();
     System.out.println("Worker started on task queue 'social-tasks'. Ctrl-C to stop.");

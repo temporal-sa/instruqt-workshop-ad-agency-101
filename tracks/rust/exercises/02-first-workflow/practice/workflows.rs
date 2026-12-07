@@ -10,7 +10,7 @@ pub struct TaglineWorkflow;
 impl TaglineWorkflow {
     #[run]
     pub async fn run(_ctx: &mut WorkflowContext<Self>, brand: String) -> WorkflowResult<String> {
-        // TODO: Part B — return the tagline: the brand name, a colon and a
+        // TODO: return the tagline: the brand name, a colon and a
         // space, then "Taste the Meow!"  e.g.  "CatNip Cola: Taste the Meow!"
         let _ = brand;
         Ok("TODO".to_string())

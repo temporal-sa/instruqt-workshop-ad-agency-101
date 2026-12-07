@@ -22,7 +22,7 @@ final class PublishWorkflow
             PublishActivityInterface::class,
             ActivityOptions::new()
                 ->withStartToCloseTimeout(10),
-                // TODO: Part C — add a custom retry policy:
+                // TODO: add a custom retry policy:
                 // ->withRetryOptions(
                 //     RetryOptions::new()
                 //         ->withInitialInterval(1)

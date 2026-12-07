@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from activities import generate_tagline  # TODO: Part D — import fetch_hashtags here too
+from activities import generate_tagline  # TODO: import fetch_hashtags here too
 from workflows import SocialPostWorkflow
 
 
@@ -15,7 +15,7 @@ async def main():
             client,
             task_queue="social-tasks",
             workflows=[SocialPostWorkflow],
-            activities=[generate_tagline],  # TODO: Part D — register fetch_hashtags too
+            activities=[generate_tagline],  # TODO: register fetch_hashtags too
             activity_executor=activity_executor,
         )
         print("Worker started on task queue 'social-tasks'. Ctrl-C to stop.")

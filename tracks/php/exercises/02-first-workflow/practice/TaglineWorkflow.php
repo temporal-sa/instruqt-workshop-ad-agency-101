@@ -16,7 +16,7 @@ final class TaglineWorkflow
     public function run(string $brand): string
     {
         Workflow::getLogger()->info('Generating tagline', ['brand' => $brand]);
-        // TODO: Part B — return the tagline: the brand name, a colon and a
+        // TODO: return the tagline: the brand name, a colon and a
         // space, then "Taste the Meow!"  e.g.  "CatNip Cola: Taste the Meow!"
         return 'TODO';
     }

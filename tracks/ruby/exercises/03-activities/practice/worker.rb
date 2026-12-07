@@ -10,7 +10,7 @@ worker = Temporalio::Worker.new(
   client:,
   task_queue: 'social-tasks',
   workflows: [SocialPostWorkflow],
-  activities: [GenerateTagline] # TODO: Part D — register FetchHashtags too
+  activities: [GenerateTagline] # TODO: register FetchHashtags too
 )
 puts "Worker started on task queue 'social-tasks'. Ctrl-C to stop."
 worker.run(shutdown_signals: %w[SIGINT SIGTERM])

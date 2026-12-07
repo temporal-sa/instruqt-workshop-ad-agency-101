@@ -32,7 +32,7 @@ final class CampaignActivity implements CampaignActivityInterface
         // Worker output goes to STDERR: STDOUT belongs to RoadRunner.
         fwrite(STDERR, sprintf("Publishing to %s (attempt %d)\n", $channel, Activity::getInfo()->attempt));
         [$status, $body] = AdNetClient::post("/publish/{$channel}", ['campaign' => $campaign]);
-        // TODO: Part D — fail fast on ($status >= 400 && $status < 500) by
+        // TODO: fail fast on ($status >= 400 && $status < 500) by
         // throwing a non-retryable ApplicationFailure of type "ChannelPolicyError".
         if ($status >= 300) {
             throw new \RuntimeException("HTTP {$status}: " . json_encode($body));

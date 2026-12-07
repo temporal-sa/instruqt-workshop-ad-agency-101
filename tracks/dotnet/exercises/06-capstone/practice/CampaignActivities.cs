@@ -9,9 +9,9 @@ namespace Workshop;
 // These are the same four operations from exercise 1. In .NET an Activity is
 // a method marked with the [Activity] attribute.
 //
-// TODO: Part B — mark all four methods with [Activity] so a Worker can
+// TODO: mark all four methods with [Activity] so a Worker can
 // register them.
-// TODO: Part D — in PublishToChannelAsync, turn 4xx into a non-retryable
+// TODO: in PublishToChannelAsync, turn 4xx into a non-retryable
 // ApplicationFailureException with errorType "ChannelPolicyError".
 public class CampaignActivities
 {
@@ -50,7 +50,7 @@ public class CampaignActivities
         var attempt = ActivityExecutionContext.Current.Info.Attempt;
         Console.WriteLine($"Publishing to {channel} (attempt {attempt})");
         var (status, body) = await PostJsonAsync($"/publish/{channel}", new { campaign });
-        // TODO: Part D — fail fast when (int)status >= 400 && (int)status < 500.
+        // TODO: fail fast when (int)status >= 400 && (int)status < 500.
         if (!IsSuccess(status)) throw new HttpRequestException($"{(int)status}: {body.ToJsonString()}");
         return (string)body["placement_id"]!;
     }

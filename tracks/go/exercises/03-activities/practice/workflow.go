@@ -27,7 +27,7 @@ func SocialPostWorkflow(ctx workflow.Context, channel string) (string, error) {
 		return "", err
 	}
 
-	// TODO: Part C — schedule FetchHashtags through the same typed method
+	// TODO: schedule FetchHashtags through the same typed method
 	// reference pattern used for GenerateTagline above:
 	//
 	//   var hashtags []string

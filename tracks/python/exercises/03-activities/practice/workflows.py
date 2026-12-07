@@ -3,7 +3,7 @@ from datetime import timedelta
 from temporalio import workflow
 
 with workflow.unsafe.imports_passed_through():
-    from activities import generate_tagline  # TODO: Part C — import fetch_hashtags here too
+    from activities import generate_tagline  # TODO: import fetch_hashtags here too
 
 BRAND = "CatNip Cola"
 
@@ -17,7 +17,7 @@ class SocialPostWorkflow:
             BRAND,
             start_to_close_timeout=timedelta(seconds=10),
         )
-        # TODO: Part C — execute your fetch_hashtags activity for `channel`
+        # TODO: execute your fetch_hashtags activity for `channel`
         # (use workflow.execute_activity with a start_to_close_timeout, like above)
         hashtags: list[str] = []
         return f"{tagline} {' '.join(hashtags)}"

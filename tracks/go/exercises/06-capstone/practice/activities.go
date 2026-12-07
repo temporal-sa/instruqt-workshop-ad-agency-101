@@ -62,11 +62,11 @@ type CampaignActivities struct{}
 // These are the same four operations from exercise 1, now as methods on
 // CampaignActivities that take context.Context first.
 //
-// TODO: Part B — export all four methods (ValidateCreative, ReserveBudget,
+// TODO: export all four methods (ValidateCreative, ReserveBudget,
 // PublishToChannel, GenerateLaunchReport). RegisterActivity registers only
 // the exported methods of the struct, and their names become the Activity
 // Types in Event History.
-// TODO: Part D — in publishToChannel, turn 4xx into a non-retryable
+// TODO: in publishToChannel, turn 4xx into a non-retryable
 // ApplicationError with type "ChannelPolicyError".
 
 func (a *CampaignActivities) validateCreative(ctx context.Context, campaign string) (string, error) {
@@ -91,7 +91,7 @@ func (a *CampaignActivities) publishToChannel(ctx context.Context, campaign, cha
 	if err != nil {
 		return "", err
 	}
-	// TODO: Part D — fail fast on resp.StatusCode >= 400 && resp.StatusCode < 500
+	// TODO: fail fast on resp.StatusCode >= 400 && resp.StatusCode < 500
 	// with temporal.NewNonRetryableApplicationError(..., "ChannelPolicyError", nil).
 	_ = temporal.NewNonRetryableApplicationError
 	return field(status, body, "placement_id")

@@ -31,7 +31,7 @@ public class SocialActivities
         return (string)body["tagline"]!;
     }
 
-    // TODO: Part B — add an [Activity] method FetchHashtagsAsync.
+    // TODO: add an [Activity] method FetchHashtagsAsync.
     // It takes a channel name and returns Task<List<string>>.
     // AdNet endpoint: GET http://localhost:9999/trending/<channel>
 }

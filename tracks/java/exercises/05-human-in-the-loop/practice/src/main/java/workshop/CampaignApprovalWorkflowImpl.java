@@ -8,7 +8,7 @@ public class CampaignApprovalWorkflowImpl implements CampaignApprovalWorkflow {
 
   @Override
   public void approve(String approver) {
-    // TODO: Part B — record the approver so awaitApproval can observe it.
+    // TODO: record the approver so awaitApproval can observe it.
   }
 
   @Override
@@ -16,7 +16,7 @@ public class CampaignApprovalWorkflowImpl implements CampaignApprovalWorkflow {
     Workflow.getLogger(CampaignApprovalWorkflowImpl.class)
         .info("Campaign {} awaiting approval (deadline: {}s)", campaign, approvalDeadlineSeconds);
 
-    // TODO: Part C — wait durably:
+    // TODO: wait durably:
     // boolean received = Workflow.await(
     //     Duration.ofSeconds(approvalDeadlineSeconds),
     //     () -> approvedBy != null);

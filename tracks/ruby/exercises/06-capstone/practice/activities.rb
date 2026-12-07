@@ -25,10 +25,10 @@ end
 
 # These are the same four operations from exercise 1, as plain Ruby classes.
 #
-# TODO: Part B — make each class a Temporalio Activity by subclassing
+# TODO: make each class a Temporalio Activity by subclassing
 # Temporalio::Activity::Definition, e.g.
 #   class ValidateCreative < Temporalio::Activity::Definition
-# TODO: Part D — in PublishToChannel, turn 4xx into a non-retryable
+# TODO: in PublishToChannel, turn 4xx into a non-retryable
 # Temporalio::Error::ApplicationError with type "ChannelPolicyError".
 
 class ValidateCreative
@@ -49,7 +49,7 @@ class PublishToChannel
   def execute(campaign, channel)
     puts "Publishing to #{channel} (attempt #{Temporalio::Activity::Context.current.info.attempt})"
     status, body = AdNet.post_json("/publish/#{channel}", { 'campaign' => campaign })
-    # TODO: Part D — fail fast when status >= 400 && status < 500.
+    # TODO: fail fast when status >= 400 && status < 500.
     AdNet.successful(status, body, 'placement_id')
   end
 end

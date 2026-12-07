@@ -25,6 +25,6 @@ $factory = WorkerFactory::create();
 $worker = $factory->newWorker('social-tasks');
 $worker->registerWorkflowTypes(SocialPostWorkflow::class);
 $worker->registerActivity(TaglineActivity::class);
-// TODO: Part D — register HashtagActivity::class too
+// TODO: register HashtagActivity::class too
 
 $factory->run();

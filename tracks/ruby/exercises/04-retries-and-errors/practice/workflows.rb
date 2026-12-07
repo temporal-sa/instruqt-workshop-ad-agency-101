@@ -9,7 +9,7 @@ class PublishWorkflow < Temporalio::Workflow::Definition
     Temporalio::Workflow.execute_activity(
       PublishPost, channel,
       start_to_close_timeout: 10
-      # TODO: Part C — add a custom retry policy (mind the comma above):
+      # TODO: add a custom retry policy (mind the comma above):
       # retry_policy: Temporalio::RetryPolicy.new(
       #   initial_interval: 1,
       #   backoff_coefficient: 2,

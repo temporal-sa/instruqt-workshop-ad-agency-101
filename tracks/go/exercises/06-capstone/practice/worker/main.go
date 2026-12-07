@@ -20,7 +20,7 @@ func main() {
 	defer c.Close()
 
 	w := worker.New(c, "campaign-tasks", worker.Options{})
-	// TODO: Part E — register campaign.CampaignWorkflow and
+	// TODO: register campaign.CampaignWorkflow and
 	// &campaign.CampaignActivities{} with w.RegisterWorkflow and
 	// w.RegisterActivity.
 	_ = campaign.CampaignWorkflow

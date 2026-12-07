@@ -26,14 +26,14 @@ if [ "$MAXATT3" -ne 1 ]; then
   fail-message "publish-3 failed, but took $MAXATT3 attempts — a non-retryable error should fail on attempt 1. Check that non-retryable failure is set and the worker was restarted after the edit."
 fi
 
-# publish-ok: the happy path must still work after the Part D change
+# publish-ok: the happy path must still work after the Step 4 change
 STATUSOK=$(temporal workflow describe -w publish-ok -o json 2>/dev/null | jq -r '.workflowExecutionInfo.status' || echo "NOT_FOUND")
 if ! echo "$STATUSOK" | grep -q "COMPLETED"; then
   MSGOK=$(temporal workflow show -w publish-ok -o json 2>/dev/null | jq -r '[.events[] | select(.workflowExecutionFailedEventAttributes != null)][0].workflowExecutionFailedEventAttributes.failure | (.cause.message // .message // "")' || echo "")
   if echo "$MSGOK" | grep -q "placement_id"; then
     fail-message "publish-ok FAILED with a success body inside the error — your 4xx check is matching SUCCESSES. Make sure it reads resp.StatusCode >= 400 && resp.StatusCode < 500, with the return inside the if. Fix, restart the worker, and re-run publish-ok."
   fi
-  fail-message "publish-ok (healthy channel meowta) should still COMPLETE after your Part D change (status: $STATUSOK). Run the publish-ok command from the end of Step 4."
+  fail-message "publish-ok (healthy channel meowta) should still COMPLETE after your Step 4 change (status: $STATUSOK). Run the publish-ok command from the end of Step 4."
 fi
 
 echo "Retries when it helps, fast failure when it can't — and success still succeeds. That's the whole lesson."

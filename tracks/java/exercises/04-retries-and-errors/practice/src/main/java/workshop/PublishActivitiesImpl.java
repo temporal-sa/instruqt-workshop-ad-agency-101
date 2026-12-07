@@ -29,7 +29,7 @@ public class PublishActivitiesImpl implements PublishActivities {
       HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
       Map<String, Object> body = JSON.readValue(response.body(), new TypeReference<>() {});
 
-      // TODO: Part D — for 4xx, throw:
+      // TODO: for 4xx, throw:
       // throw ApplicationFailure.newNonRetryableFailure(
       //     channel + " rejected the post: " + body.get("error"),
       //     "ChannelPolicyError");

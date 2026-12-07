@@ -29,8 +29,8 @@ async function postJson(
 // These are the same four operations from exercise 1. In TypeScript an
 // Activity implementation is simply an exported async function.
 //
-// TODO: Part B — export all four functions so a Worker can register them.
-// TODO: Part D — in publishToChannel, turn 4xx into a non-retryable
+// TODO: export all four functions so a Worker can register them.
+// TODO: in publishToChannel, turn 4xx into a non-retryable
 // ApplicationFailure with type "ChannelPolicyError".
 
 async function validateCreative(campaign: string): Promise<string> {
@@ -48,7 +48,7 @@ async function reserveBudget(campaign: string): Promise<string> {
 async function publishToChannel(campaign: string, channel: string): Promise<string> {
   console.log(`Publishing to ${channel} (attempt ${activityInfo().attempt})`);
   const { response, body } = await postJson(`/publish/${channel}`, { campaign });
-  // TODO: Part D — fail fast on response.status >= 400 && response.status < 500.
+  // TODO: fail fast on response.status >= 400 && response.status < 500.
   void ApplicationFailure;
   if (!response.ok) throw new Error(`${response.status}: ${JSON.stringify(body)}`);
   return body.placement_id as string;

@@ -26,6 +26,6 @@ class GenerateTagline < Temporalio::Activity::Definition
   end
 end
 
-# TODO: Part B — define a FetchHashtags Activity class.
+# TODO: define a FetchHashtags Activity class.
 # Its execute(channel) method returns an Array of hashtag Strings.
 # AdNet endpoint: GET http://localhost:9999/trending/<channel>

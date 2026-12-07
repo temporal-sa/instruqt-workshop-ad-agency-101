@@ -10,7 +10,7 @@ class CampaignApprovalWorkflow < Temporalio::Workflow::Definition
   # The Signal name defaults to the method name: approve.
   workflow_signal
   def approve(approver)
-    # TODO: Part B — record who approved so the wait below can see it.
+    # TODO: record who approved so the wait below can see it.
   end
 
   def execute(campaign, approval_deadline_seconds)
@@ -18,7 +18,7 @@ class CampaignApprovalWorkflow < Temporalio::Workflow::Definition
       "Campaign #{campaign} awaiting client approval (deadline #{approval_deadline_seconds}s)"
     )
 
-    # TODO: Part C — wait durably for @approved_by to be set, up to the
+    # TODO: wait durably for @approved_by to be set, up to the
     # deadline. Replace the placeholder below with:
     #
     # received = begin

@@ -11,7 +11,7 @@ using var worker = new TemporalWorker(
     new TemporalWorkerOptions(taskQueue: "social-tasks")
         .AddWorkflow<SocialPostWorkflow>()
         .AddActivity(activities.GenerateTaglineAsync)
-        // TODO: Part D — register FetchHashtagsAsync too:
+        // TODO: register FetchHashtagsAsync too:
         // .AddActivity(activities.FetchHashtagsAsync)
     );
 

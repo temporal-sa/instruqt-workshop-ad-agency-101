@@ -45,7 +45,7 @@ impl HashtagActivities {
         _ctx: ActivityContext,
         channel: String,
     ) -> Result<Vec<String>, ActivityError> {
-        // TODO: Part B — fetch GET /trending/<channel> from AdNet and return
+        // TODO: fetch GET /trending/<channel> from AdNet and return
         // its "hashtags" list:
         //
         // let body = get_json(&format!("/trending/{channel}")).await?;

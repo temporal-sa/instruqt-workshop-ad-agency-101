@@ -3,7 +3,7 @@ package workshop;
 import io.temporal.activity.ActivityInterface;
 import java.util.List;
 
-// TODO: Part B — add @ActivityInterface. Java Activities use an annotated
+// TODO: add @ActivityInterface. Java Activities use an annotated
 // interface plus an ordinary implementation class.
 public interface CampaignActivities {
   String validateCreative(String campaign);

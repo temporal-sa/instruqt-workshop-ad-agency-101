@@ -22,7 +22,7 @@ func main() {
 	w := worker.New(c, "social-tasks", worker.Options{})
 	w.RegisterWorkflow(social.SocialPostWorkflow)
 	w.RegisterActivity(&social.TaglineActivities{})
-	// TODO: Part D — register &social.HashtagActivities{} too.
+	// TODO: register &social.HashtagActivities{} too.
 
 	log.Println("Worker started on task queue 'social-tasks'. Ctrl-C to stop.")
 	if err := w.Run(worker.InterruptCh()); err != nil {

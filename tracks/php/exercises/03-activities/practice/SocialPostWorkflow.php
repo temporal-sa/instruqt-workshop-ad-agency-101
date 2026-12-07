@@ -29,7 +29,7 @@ final class SocialPostWorkflow
     public function run(string $channel): \Generator
     {
         $tagline = yield $this->taglineActivities->generateTagline(self::BRAND);
-        // TODO: Part C — use the typed stub defined above:
+        // TODO: use the typed stub defined above:
         // $hashtags = yield $this->hashtagActivities->fetchHashtags($channel);
         // The stub schedules an Activity Task; it does not call
         // HashtagActivity directly inside the Workflow.

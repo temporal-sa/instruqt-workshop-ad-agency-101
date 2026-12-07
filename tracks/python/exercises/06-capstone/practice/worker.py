@@ -19,8 +19,8 @@ async def main():
         worker = Worker(
             client,
             task_queue="campaign-tasks",
-            workflows=[],  # TODO: Part E — register CampaignWorkflow
-            activities=[],  # TODO: Part E — register all four activities
+            workflows=[],  # TODO: register CampaignWorkflow
+            activities=[],  # TODO: register all four activities
             activity_executor=activity_executor,
         )
         print("Worker started on task queue 'campaign-tasks'. Ctrl-C to stop.")

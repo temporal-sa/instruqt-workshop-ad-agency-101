@@ -20,7 +20,7 @@ require_once __DIR__ . '/CampaignWorkflow.php';
 $factory = WorkerFactory::create();
 
 $worker = $factory->newWorker('campaign-tasks');
-// TODO: Part E — register CampaignWorkflow::class with registerWorkflowTypes()
-// TODO: Part E — register CampaignActivity::class with registerActivity()
+// TODO: register CampaignWorkflow::class with registerWorkflowTypes()
+// TODO: register CampaignActivity::class with registerActivity()
 
 $factory->run();

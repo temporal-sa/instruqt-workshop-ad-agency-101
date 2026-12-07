@@ -14,10 +14,10 @@ public final class CampaignWorker {
     WorkerFactory factory = WorkerFactory.newInstance(client);
     Worker worker = factory.newWorker("campaign-tasks");
     worker.registerWorkflowImplementationTypes(
-        // TODO: Part E — CampaignWorkflowImpl.class
+        // TODO: CampaignWorkflowImpl.class
     );
     worker.registerActivitiesImplementations(
-        // TODO: Part E — new CampaignActivitiesImpl()
+        // TODO: new CampaignActivitiesImpl()
     );
     factory.start();
     System.out.println("Worker started on task queue 'campaign-tasks'. Ctrl-C to stop.");

@@ -18,7 +18,7 @@ final class CampaignApprovalWorkflow
     #[SignalMethod]
     public function approve(string $approver): void
     {
-        // TODO: Part B — record who approved so the wait below can see it.
+        // TODO: record who approved so the wait below can see it.
     }
 
     #[WorkflowMethod]
@@ -29,7 +29,7 @@ final class CampaignApprovalWorkflow
             'approvalDeadlineSeconds' => $approvalDeadlineSeconds,
         ]);
 
-        // TODO: Part C — wait durably for approvedBy to be set, up to the deadline:
+        // TODO: wait durably for approvedBy to be set, up to the deadline:
         // $received = yield Workflow::awaitWithTimeout(
         //     $approvalDeadlineSeconds,
         //     fn(): bool => $this->approvedBy !== null,

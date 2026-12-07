@@ -16,12 +16,12 @@ export async function campaignWorkflow(
   // }
   // return generateLaunchReport(campaign, creativeId, reservationId, placements);
   //
-  // TODO: Part C — create typed Activity proxies with
+  // TODO: create typed Activity proxies with
   // proxyActivities<typeof activities>(). Give every Activity a 10-second
   // start-to-close timeout. Give the publishing proxy a retry policy whose
   // nonRetryableErrorTypes includes "ChannelPolicyError", then rebuild the
   // sequence above by awaiting each proxy call.
   void proxyActivities;
   void CHANNELS;
-  throw new Error('Part C');
+  throw new Error('TODO: implement campaignWorkflow');
 }

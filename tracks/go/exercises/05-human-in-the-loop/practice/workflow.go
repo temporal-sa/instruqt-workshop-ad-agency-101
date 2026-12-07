@@ -20,14 +20,14 @@ func CampaignApprovalWorkflow(ctx workflow.Context, campaign string, approvalDea
 	workflow.Go(ctx, func(ctx workflow.Context) {
 		var approver string
 		approveCh.Receive(ctx, &approver)
-		// TODO: Part B — record who approved so the wait below can see it.
+		// TODO: record who approved so the wait below can see it.
 		_ = approver
 	})
 
 	workflow.GetLogger(ctx).Info("Campaign awaiting client approval",
 		"campaign", campaign, "approvalDeadlineSeconds", approvalDeadlineSeconds)
 
-	// TODO: Part C — wait durably for approvedBy to be set, up to the deadline:
+	// TODO: wait durably for approvedBy to be set, up to the deadline:
 	//
 	//   received, err := workflow.AwaitWithTimeout(ctx,
 	//       time.Duration(approvalDeadlineSeconds)*time.Second,

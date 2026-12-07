@@ -4,7 +4,7 @@ import { generateTagline } from './activities';
 async function main(): Promise<void> {
   const worker = await Worker.create({
     workflowsPath: require.resolve('./workflows'),
-    activities: { generateTagline }, // TODO: Part D — register fetchHashtags too
+    activities: { generateTagline }, // TODO: register fetchHashtags too
     taskQueue: 'social-tasks',
   });
   console.log("Worker started on task queue 'social-tasks'. Ctrl-C to stop.");

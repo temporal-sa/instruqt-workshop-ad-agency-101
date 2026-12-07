@@ -16,11 +16,11 @@ class CampaignWorkflow < Temporalio::Workflow::Definition
     # placements = CHANNELS.map { |channel| publish_to_channel(campaign, channel) }
     # generate_launch_report(campaign, creative_id, reservation_id, placements)
     #
-    # TODO: Part C — rebuild the sequence above with
+    # TODO: rebuild the sequence above with
     # Temporalio::Workflow.execute_activity(ActivityClass, *args, ...).
     # Give every Activity a 10-second start_to_close_timeout. Give
     # PublishToChannel a Temporalio::RetryPolicy whose
     # non_retryable_error_types includes "ChannelPolicyError".
-    raise Temporalio::Error::ApplicationError.new('Complete Part C', type: 'IncompleteExercise')
+    raise Temporalio::Error::ApplicationError.new('Complete the CampaignWorkflow TODO', type: 'IncompleteExercise')
   end
 end

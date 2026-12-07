@@ -6,7 +6,7 @@ use temporalio_client::{
 use temporalio_sdk::{Runtime, Worker, WorkerOptions};
 use workflows::TaglineWorkflow;
 
-// TODO: Part C — the starter command targets "tagline-tasks".
+// TODO: the starter command targets "tagline-tasks".
 const TASK_QUEUE: &str = "TODO";
 
 #[tokio::main]

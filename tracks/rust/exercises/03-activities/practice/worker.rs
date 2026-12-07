@@ -1,7 +1,7 @@
 mod activities;
 mod workflows;
 
-#[allow(unused_imports)] // HashtagActivities is registered in Part D.
+#[allow(unused_imports)] // HashtagActivities stays unused until you finish the TODO.
 use activities::{HashtagActivities, TaglineActivities};
 use temporalio_client::{
     Client, ClientOptions, Connection, envconfig::LoadClientConfigProfileOptions,
@@ -22,7 +22,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let worker_options = WorkerOptions::new(TASK_QUEUE)
         .register_workflow::<SocialPostWorkflow>()?
         .register_activities(TaglineActivities)
-        // TODO: Part D — register HashtagActivities too:
+        // TODO: register HashtagActivities too:
         // .register_activities(HashtagActivities)
         .build();
 

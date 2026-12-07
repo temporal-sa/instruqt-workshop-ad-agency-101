@@ -17,7 +17,7 @@ final class CampaignWorkflow
 {
     private const CHANNELS = ['meowta', 'catstagram', 'pettok'];
 
-    // TODO: Part C — declare two typed stubs, for example:
+    // TODO: declare two typed stubs, for example:
     // private ActivityProxy|CampaignActivityInterface $activities;
     // private ActivityProxy|CampaignActivityInterface $publishing;
     //
@@ -39,8 +39,8 @@ final class CampaignWorkflow
         // }
         // return generateLaunchReport($campaign, $creativeId, $reservationId, $placements);
         //
-        // TODO: Part C — rebuild the sequence above with the stubs. Each stub
+        // TODO: rebuild the sequence above with the stubs. Each stub
         // call returns a promise: `yield` it to get the Activity result.
-        throw new ApplicationFailure('Complete Part C', 'IncompleteExercise', true);
+        throw new ApplicationFailure('Complete the CampaignWorkflow TODO', 'IncompleteExercise', true);
     }
 }

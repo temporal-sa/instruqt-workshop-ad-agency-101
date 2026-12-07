@@ -1,6 +1,6 @@
 import requests
 from temporalio import activity
-from temporalio.exceptions import ApplicationError  # noqa: F401  (used in Part D)
+from temporalio.exceptions import ApplicationError  # noqa: F401  (used in the TODO below)
 
 ADNET = "http://localhost:9999"
 
@@ -10,7 +10,7 @@ def publish_post(channel: str) -> str:
     attempt = activity.info().attempt
     activity.logger.info("Publishing to %s (attempt %d)", channel, attempt)
     resp = requests.post(f"{ADNET}/publish/{channel}", json={"campaign": "summer-splash"}, timeout=5)
-    # TODO: Part D — a 4xx response is a *business* failure: the channel said no,
+    # TODO: a 4xx response is a *business* failure: the channel said no,
     # and retrying will never change its mind. Detect it and fail fast. The API
     # shape (ApplicationError is already imported above):
     #

@@ -19,12 +19,12 @@ func CampaignWorkflow(ctx workflow.Context, campaign string) (LaunchReport, erro
 	//   }
 	//   return generateLaunchReport(campaign, creativeID, reservationID, placements)
 	//
-	// TODO: Part C — derive two Activity contexts with
+	// TODO: derive two Activity contexts with
 	// workflow.WithActivityOptions. Give every Activity a 10-second
 	// StartToCloseTimeout. Give the publishing context a RetryPolicy whose
 	// NonRetryableErrorTypes includes "ChannelPolicyError". Then rebuild the
 	// sequence above with workflow.ExecuteActivity(ctx, a.Method, args...).Get(ctx, &result),
 	// where a is a nil *CampaignActivities.
 	_ = channels
-	return LaunchReport{}, temporal.NewApplicationError("Complete Part C", "IncompleteExercise")
+	return LaunchReport{}, temporal.NewApplicationError("Complete the CampaignWorkflow TODO", "IncompleteExercise")
 }

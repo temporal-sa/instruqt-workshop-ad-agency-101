@@ -13,7 +13,7 @@ public final class TaglineWorker {
     WorkflowServiceStubs service = WorkflowServiceStubs.newLocalServiceStubs();
     WorkflowClient client = WorkflowClient.newInstance(service);
     WorkerFactory factory = WorkerFactory.newInstance(client);
-    Worker worker = factory.newWorker("TODO"); // TODO: Part C — use "tagline-tasks"
+    Worker worker = factory.newWorker("TODO"); // TODO: use "tagline-tasks"
     worker.registerWorkflowImplementationTypes(TaglineWorkflowImpl.class);
     factory.start();
     System.out.println("Worker started on task queue 'tagline-tasks'. Ctrl-C to stop.");

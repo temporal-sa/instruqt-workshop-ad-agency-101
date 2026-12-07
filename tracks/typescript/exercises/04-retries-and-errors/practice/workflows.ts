@@ -3,7 +3,7 @@ import type * as activities from './activities';
 
 const { publishPost } = proxyActivities<typeof activities>({
   startToCloseTimeout: '10 seconds',
-  // TODO: Part C — add a custom retry policy:
+  // TODO: add a custom retry policy:
   // retry: {
   //   initialInterval: '1 second',
   //   backoffCoefficient: 2,

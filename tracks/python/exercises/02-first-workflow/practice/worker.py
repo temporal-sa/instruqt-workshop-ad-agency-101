@@ -10,7 +10,7 @@ async def main():
     client = await Client.connect("localhost:7233")
     worker = Worker(
         client,
-        task_queue="TODO",  # TODO: Part C — the starter command targets the task queue "tagline-tasks"
+        task_queue="TODO",  # TODO: the starter command targets the task queue "tagline-tasks"
         workflows=[TaglineWorkflow],
     )
     print("Worker started on task queue 'tagline-tasks'. Ctrl-C to stop.")

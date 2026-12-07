@@ -8,7 +8,7 @@ using var worker = new TemporalWorker(
     client,
     new TemporalWorkerOptions(taskQueue: "campaign-tasks")
         .AddWorkflow<CampaignWorkflow>()
-        // TODO: Part E — register the Activity implementations:
+        // TODO: register the Activity implementations:
         // .AddAllActivities(new CampaignActivities())
     );
 

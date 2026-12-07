@@ -15,7 +15,7 @@ require_once __DIR__ . '/TaglineWorkflow.php';
 
 $factory = WorkerFactory::create();
 
-$worker = $factory->newWorker('TODO'); // TODO: Part C — the starter command targets "tagline-tasks"
+$worker = $factory->newWorker('TODO'); // TODO: the starter command targets "tagline-tasks"
 $worker->registerWorkflowTypes(TaglineWorkflow::class);
 
 $factory->run();

@@ -7,7 +7,7 @@ require 'temporalio/workflow'
 class TaglineWorkflow < Temporalio::Workflow::Definition
   def execute(brand)
     Temporalio::Workflow.logger.info("Generating tagline for #{brand}")
-    # TODO: Part B — return the tagline: the brand name, a colon and a space,
+    # TODO: return the tagline: the brand name, a colon and a space,
     # then "Taste the Meow!"  e.g.  "CatNip Cola: Taste the Meow!"
     'TODO'
   end

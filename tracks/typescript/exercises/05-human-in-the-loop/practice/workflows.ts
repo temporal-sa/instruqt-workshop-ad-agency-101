@@ -16,7 +16,7 @@ export async function campaignApprovalWorkflow(
   let approvedBy: string | undefined;
 
   setHandler(approve, (approver: string) => {
-    // TODO: Part B — record who approved so the condition below can see it.
+    // TODO: record who approved so the condition below can see it.
     void approver;
   });
 
@@ -25,7 +25,7 @@ export async function campaignApprovalWorkflow(
     approvalDeadlineSeconds,
   });
 
-  // TODO: Part C — wait durably for approvedBy to be set, up to the deadline:
+  // TODO: wait durably for approvedBy to be set, up to the deadline:
   // const received = await condition(
   //   () => approvedBy !== undefined,
   //   approvalDeadlineSeconds * 1_000,

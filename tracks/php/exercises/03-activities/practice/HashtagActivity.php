@@ -8,7 +8,7 @@ final class HashtagActivity implements HashtagActivityInterface
 {
     public function fetchHashtags(string $channel): array
     {
-        // TODO: Part B — fetch GET /trending/<channel> from AdNet and return
+        // TODO: fetch GET /trending/<channel> from AdNet and return
         // the decoded "hashtags" list:
         //
         // $body = AdNetClient::getJson("/trending/{$channel}");

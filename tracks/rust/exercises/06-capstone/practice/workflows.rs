@@ -1,4 +1,4 @@
-#![allow(dead_code, unused_imports)] // Used once you finish Part C.
+#![allow(dead_code, unused_imports)] // Used once you finish the TODO.
 
 use std::time::Duration;
 
@@ -31,7 +31,7 @@ impl CampaignWorkflow {
         // }
         // generate_launch_report(campaign, creative_id, reservation_id, placements)
         //
-        // TODO: Part C — rebuild that sequence with ctx.execute_activity(...).
+        // TODO: rebuild that sequence with ctx.execute_activity(...).
         // Give every Activity a 10-second start-to-close timeout. Give
         // publish_to_channel a RetryPolicy whose non_retryable_error_types
         // includes "ChannelPolicyError". Pass multiple arguments as a tuple:
@@ -44,7 +44,7 @@ impl CampaignWorkflow {
         // .await?
         let _ = (ctx, campaign, CHANNELS);
         Err(
-            ApplicationFailure::non_retryable("Part C: CampaignWorkflow is not implemented yet")
+            ApplicationFailure::non_retryable("CampaignWorkflow is not implemented yet")
                 .into(),
         )
     }

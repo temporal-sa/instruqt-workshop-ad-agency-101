@@ -1,7 +1,7 @@
 mod activities;
 mod workflows;
 
-#[allow(unused_imports)] // Registered in Part E.
+#[allow(unused_imports)] // Registered once you finish the TODO.
 use activities::CampaignActivities;
 use temporalio_client::{
     Client, ClientOptions, Connection, envconfig::LoadClientConfigProfileOptions,
@@ -21,7 +21,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let worker_options = WorkerOptions::new(TASK_QUEUE)
         .register_workflow::<CampaignWorkflow>()?
-        // TODO: Part E — register the Activities:
+        // TODO: register the Activities:
         // .register_activities(CampaignActivities)
         .build();
 

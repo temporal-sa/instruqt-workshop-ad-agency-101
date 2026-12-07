@@ -12,7 +12,7 @@ public class CampaignApprovalWorkflow
     [WorkflowSignal("approve")]
     public async Task ApproveAsync(string approver)
     {
-        // TODO: Part B — record who approved so the wait below can see it.
+        // TODO: record who approved so the wait below can see it.
     }
 
     [WorkflowRun]
@@ -23,7 +23,7 @@ public class CampaignApprovalWorkflow
             campaign,
             approvalDeadlineSeconds);
 
-        // TODO: Part C — wait durably for approvedBy to be set, up to the deadline:
+        // TODO: wait durably for approvedBy to be set, up to the deadline:
         // var received = await Workflow.WaitConditionAsync(
         //     () => approvedBy != null,
         //     TimeSpan.FromSeconds(approvalDeadlineSeconds));

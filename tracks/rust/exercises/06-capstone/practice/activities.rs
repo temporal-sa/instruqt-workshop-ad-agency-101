@@ -45,7 +45,7 @@ fn field(body: &Value, name: &str) -> String {
 // These are the same four operations from exercise 1, now as plain async
 // methods that take an ActivityContext.
 //
-// TODO: Part B — turn them into Activities a Worker can register: put
+// TODO: turn them into Activities a Worker can register: put
 // #[activities] on the impl block and #[activity] on each method. Each one
 // then becomes an Activity named "CampaignActivities::<method name>".
 pub struct CampaignActivities;
@@ -85,7 +85,7 @@ impl CampaignActivities {
             json!({ "campaign": campaign }),
         )
         .await?;
-        // TODO: Part D — fail fast on 4xx (status.is_client_error()): return a
+        // TODO: fail fast on 4xx (status.is_client_error()): return a
         // non-retryable ApplicationFailure whose type_name is
         // "ChannelPolicyError" (exercise 4 shows how).
         if !status.is_success() {

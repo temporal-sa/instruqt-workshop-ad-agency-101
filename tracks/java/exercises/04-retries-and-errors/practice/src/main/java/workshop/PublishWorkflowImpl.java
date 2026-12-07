@@ -10,7 +10,7 @@ public class PublishWorkflowImpl implements PublishWorkflow {
           PublishActivities.class,
           ActivityOptions.newBuilder()
               .setStartToCloseTimeout(Duration.ofSeconds(10))
-              // TODO: Part C — set RetryOptions with a 1-second initial
+              // TODO: set RetryOptions with a 1-second initial
               // interval, coefficient 2, and 10-second maximum interval.
               .build());
 

@@ -11,7 +11,7 @@ var publishActivities *PublishActivities
 func PublishWorkflow(ctx workflow.Context, channel string) (string, error) {
 	ctx = workflow.WithActivityOptions(ctx, workflow.ActivityOptions{
 		StartToCloseTimeout: 10 * time.Second,
-		// TODO: Part C — add a custom retry policy:
+		// TODO: add a custom retry policy:
 		// RetryPolicy: &temporal.RetryPolicy{
 		// 	InitialInterval:    time.Second,
 		// 	BackoffCoefficient: 2,

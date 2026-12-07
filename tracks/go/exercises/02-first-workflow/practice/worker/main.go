@@ -19,7 +19,7 @@ func main() {
 	}
 	defer c.Close()
 
-	taskQueue := "TODO" // TODO: Part C — the starter command targets "tagline-tasks"
+	taskQueue := "TODO" // TODO: the starter command targets "tagline-tasks"
 	w := worker.New(c, taskQueue, worker.Options{})
 	w.RegisterWorkflow(tagline.TaglineWorkflow)
 
