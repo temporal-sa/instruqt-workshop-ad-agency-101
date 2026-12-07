@@ -122,8 +122,8 @@ workflows are still running." Hit **Check** once the replay passes.
 
 # Stretch: break it on purpose
 
-In `06-capstone/practice/workflows.py`, swap the order of the
-`validate_creative` and `reserve_budget` calls and re-run `replay.py`:
+In the [button label="Editor"](tab-0) tab, open `06-capstone/practice/workflows.py`, swap the order of the
+`validate_creative` and `reserve_budget` calls, and re-run `replay.py` in the [button label="CLI"](tab-4) tab:
 
 ```nocopy
 NondeterminismError: ... Activity type of scheduled event 'validate_creative'
@@ -136,7 +136,7 @@ nugget: replay compares the *sequence of command types* — swapping two
 publishes to different channels would NOT trip it, since both are the same
 `publish_to_channel` activity. Structure is compared; arguments aren't.)
 
-**Revert the edit** and re-run until you see `Replay OK` again.
+**Revert the edit** in the [button label="Editor"](tab-0) tab and re-run in the [button label="CLI"](tab-4) tab until you see `Replay OK` again.
 
 # Where to next
 

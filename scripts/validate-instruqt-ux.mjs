@@ -4,7 +4,25 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const languages = ['typescript', 'java', 'go', 'dotnet', 'php', 'ruby', 'rust'];
+const languages = [
+  'python',
+  'typescript',
+  'java',
+  'go',
+  'dotnet',
+  'php',
+  'ruby',
+  'rust',
+];
+const syncedReadmeLanguages = new Set([
+  'typescript',
+  'java',
+  'go',
+  'dotnet',
+  'php',
+  'ruby',
+  'rust',
+]);
 const challenges = [
   '01-meet-the-app',
   '02-first-workflow',
@@ -45,6 +63,7 @@ function expectedCommandTab(command) {
     return 'AdNet';
   }
   if (
+    command.includes('/worker.py') ||
     command.includes('/worker.ts') ||
     /-Dexec\.mainClass=workshop\.\w*Worker/.test(command) ||
     /\bgo run \.\/exercises\/\S+\/worker\b/.test(command) ||
@@ -86,7 +105,10 @@ for (const language of languages) {
       fail(assignmentPath, 'missing assignment frontmatter or body');
       continue;
     }
-    if (assignmentMatch[1].trimEnd() !== readme.trimEnd()) {
+    if (
+      syncedReadmeLanguages.has(language) &&
+      assignmentMatch[1].trimEnd() !== readme.trimEnd()
+    ) {
       fail(assignmentPath, 'body is out of sync with its exercise README');
     }
 
@@ -168,7 +190,11 @@ for (const language of languages) {
       ) {
         fail(assignmentPath, 'does not start the externally reachable dev server');
       }
-      if (!body.includes('.adnet-venv/bin/python services/adnet.py')) {
+      const expectedAdnetCommand =
+        language === 'python'
+          ? 'uv run services/adnet.py'
+          : '.adnet-venv/bin/python services/adnet.py';
+      if (!body.includes(expectedAdnetCommand)) {
         fail(assignmentPath, 'does not start AdNet');
       }
     }

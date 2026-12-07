@@ -160,12 +160,13 @@ a channel outage in the middle — and none of it mattered. Hit **Check**.
 
 # Stretch (if you have time)
 
-Publish to all three channels **in parallel**: build the three
+In the [button label="Editor"](tab-0) tab, publish to all three channels **in parallel**: build the three
 `execute_activity(...)` coroutines without awaiting them, then
 `placements = list(await asyncio.gather(*tasks))` (add `import asyncio`).
 If you wrap the call in a helper `async def` instead, remember to
 **`return`** the awaited result — `placements` full of `null` is the tell.
-Run it as `campaign-parallel` and compare the timelines in the [button label="Temporal UI"](tab-5).
+Restart the worker in the [button label="Worker"](tab-3) tab, run it as `campaign-parallel` from the
+[button label="CLI"](tab-4) tab, and compare the timelines in the [button label="Temporal UI"](tab-5).
 
 > [!NOTE]
 > Stuck? Compare with `06-capstone/solution/` in the [button label="Editor"](tab-0) tab.

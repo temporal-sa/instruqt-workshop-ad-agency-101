@@ -122,6 +122,8 @@ curl -X POST localhost:9999/chaos/off
 
 Watch the [button label="Temporal UI"](tab-5): the next retry succeeds and `publish-1` completes.
 
+Back in the [button label="CLI"](tab-4) tab, fetch the result:
+
 ```bash,run
 temporal workflow result -w publish-1
 ```
@@ -134,8 +136,9 @@ In the [button label="Editor"](tab-0) tab, `04-retries-and-errors/practice/workf
 custom `RetryPolicy`.
 
 > [!IMPORTANT]
-> **Restart your worker.** Workers run the code they loaded at startup —
-> every edit needs a restart. Make it a reflex now.
+> **Restart your worker** in the [button label="Worker"](tab-3) tab. Workers
+> run the code they loaded at startup — every edit needs a restart. Make it a
+> reflex now.
 
 # Step 4: When retrying is wrong
 
@@ -152,13 +155,13 @@ temporal workflow start \
 ```
 
 In the [button label="Temporal UI"](tab-5): retrying. Forever. Pointlessly. Put it out of its misery — your
-first workflow termination:
+first workflow termination, from the [button label="CLI"](tab-4) tab:
 
 ```bash,run
 temporal workflow terminate -w publish-2 --reason "retrying a permanent failure"
 ```
 
-Now fix the activity: in `04-retries-and-errors/practice/activities.py`, follow the TODO — detect
+Now fix the activity: in the [button label="Editor"](tab-0) tab, open `04-retries-and-errors/practice/activities.py` and follow the TODO — detect
 4xx responses and raise `ApplicationError(..., type="ChannelPolicyError",
 non_retryable=True)`. **Restart your worker** in the
 [button label="Worker"](tab-3) tab, then try Dogbook again in the
@@ -202,17 +205,17 @@ fast, and `publish-ok` has succeeded, hit **Check**.
 
 # Stretch 1: bounded retries (if you have time)
 
-Turn chaos back on (`curl -X POST localhost:9999/chaos/on`), set
-`maximum_attempts=3` in your retry policy, restart the worker, and publish
-to pettok as `publish-4`. Watch it exhaust three attempts and fail with an
+In the [button label="CLI"](tab-4) tab, turn chaos back on (`curl -X POST localhost:9999/chaos/on`), set
+`maximum_attempts=3` in your retry policy in the [button label="Editor"](tab-0) tab, restart the worker in the
+[button label="Worker"](tab-3) tab, and publish to pettok as `publish-4` from the [button label="CLI"](tab-4) tab. Watch it exhaust three attempts and fail with an
 `ActivityError` — read the failure chain in the [button label="Temporal UI"](tab-5). Remove
-`maximum_attempts` and turn chaos off afterwards.
+`maximum_attempts` in the [button label="Editor"](tab-0) tab and turn chaos off in the [button label="CLI"](tab-4) tab afterwards.
 
 # Stretch 2: hot-fix a bug mid-flight (if you have time)
 
 Outages aren't the only failures retries absorb — **your own bugs are
 survivable too**. With chaos off and `maximum_attempts` removed, ship a bad
-deploy on purpose: in `04-retries-and-errors/practice/activities.py`,
+deploy on purpose: in the [button label="Editor"](tab-0) tab, open `04-retries-and-errors/practice/activities.py` and
 change `resp.json()["placement_id"]` to `resp.json()["placement_idd"]`.
 Restart the worker in the [button label="Worker"](tab-3) tab, then
 publish to a perfectly healthy channel from the [button label="CLI"](tab-4) tab:
@@ -230,9 +233,9 @@ The workflow gets stuck: in the [button label="Temporal UI"](tab-5),
 `KeyError: 'placement_idd'`. AdNet is healthy — the failure is *your code*.
 In production, this is a bad deploy going out with workflows in flight.
 
-Now ship the fix: correct the typo back to `placement_id`, restart the
-worker, and **don't touch the workflow**. Within seconds the next retry
-runs the fixed code and `publish-5` completes:
+Now ship the fix: in the [button label="Editor"](tab-0) tab, correct the typo back to `placement_id`, restart the
+worker in the [button label="Worker"](tab-3) tab, and **don't touch the workflow**. Within seconds the next retry
+runs the fixed code and `publish-5` completes — check from the [button label="CLI"](tab-4) tab:
 
 ```bash,run
 temporal workflow result -w publish-5

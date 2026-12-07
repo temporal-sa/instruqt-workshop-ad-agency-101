@@ -134,7 +134,7 @@ client = await Client.connect(
 Export the same four variables in the [button label="Worker"](tab-3) tab,
 then:
 
-```bash
+```bash,run
 uv run exercises/08-to-the-cloud/worker.py
 ```
 

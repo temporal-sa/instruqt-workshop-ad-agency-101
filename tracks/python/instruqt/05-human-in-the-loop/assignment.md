@@ -116,7 +116,7 @@ temporal workflow start \
 In the [button label="Temporal UI"](tab-5), open `approval-1`: it's
 **Running**, and the history shows `TimerStarted` — your deadline, living
 on the server. Now be the client (CatNip Cola's brand manager, Whiskers
-LeBlanc, is decisive):
+LeBlanc, is decisive) — back in the [button label="CLI"](tab-4) tab:
 
 ```bash,run
 temporal workflow signal -w approval-1 --name approve --input '"Whiskers LeBlanc"'
@@ -171,8 +171,10 @@ temporal workflow signal -w approval-3 --name approve --input '"Whiskers LeBlanc
 ```
 
 Both succeed — you just started *and approved* a workflow while **zero
-lines of your code were running anywhere**. Start the worker and check the
-result: instantly `APPROVED`. That's what durable means.
+lines of your code were running anywhere**. Start the worker in the
+[button label="Worker"](tab-3) tab and check the result in the
+[button label="CLI"](tab-4) tab (or the [button label="Temporal UI"](tab-5)):
+instantly `APPROVED`. That's what durable means.
 
 > [!NOTE]
 > Stuck? Compare with `05-human-in-the-loop/solution/` in the [button label="Editor"](tab-0) tab.

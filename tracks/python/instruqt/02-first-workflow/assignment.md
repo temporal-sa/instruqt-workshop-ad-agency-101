@@ -125,11 +125,13 @@ When `tagline-1` has completed with the right tagline, hit **Check**.
 
 # Stretch (if you have time)
 
-- Read the history from the CLI: `temporal workflow show -w tagline-1`
+- Read the history from the [button label="CLI"](tab-4) tab: `temporal workflow show -w tagline-1`
 - Start `tagline-2` with input `"Doggy Paddle Water"` (marketing says it's
   the next big thing)
-- Ctrl-C your worker, start `tagline-3`, watch it sit **Running** in the
-  [button label="Temporal UI"](tab-5) (nobody's polling!), then restart the worker and watch it finish instantly.
+- Ctrl-C your worker in the [button label="Worker"](tab-3) tab, start `tagline-3` from the
+  [button label="CLI"](tab-4) tab, watch it sit **Running** in the
+  [button label="Temporal UI"](tab-5) (nobody's polling!), then restart the worker in the
+  [button label="Worker"](tab-3) tab and watch it finish instantly.
 
 > [!NOTE]
 > Stuck? Compare with `02-first-workflow/solution/` in the [button label="Editor"](tab-0) tab.
