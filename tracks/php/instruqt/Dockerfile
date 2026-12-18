@@ -28,8 +28,9 @@ RUN curl -fsSL "https://github.com/roadrunner-server/roadrunner/releases/downloa
 RUN printf 'set -g status off\nset -g mouse on\nset -g history-limit 50000\nsetw -g aggressive-resize on\n' \
     > /root/.tmux.conf
 
+ARG TEMPORAL_CLI_VERSION=1.11.0
 RUN curl -sSf https://temporal.download/cli.sh -o /tmp/install-temporal.sh \
-    && sh /tmp/install-temporal.sh \
+    && sh /tmp/install-temporal.sh --version "${TEMPORAL_CLI_VERSION}" \
     && rm /tmp/install-temporal.sh \
     && ln -s /root/.temporalio/bin/temporal /usr/local/bin/temporal
 

@@ -13,8 +13,9 @@ RUN printf 'set -g status off\nset -g mouse on\nset -g history-limit 50000\nsetw
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
+ARG TEMPORAL_CLI_VERSION=1.11.0
 RUN curl -sSf https://temporal.download/cli.sh -o /tmp/install-temporal.sh \
-    && sh /tmp/install-temporal.sh \
+    && sh /tmp/install-temporal.sh --version "${TEMPORAL_CLI_VERSION}" \
     && rm /tmp/install-temporal.sh \
     && ln -s /root/.temporalio/bin/temporal /usr/local/bin/temporal
 
